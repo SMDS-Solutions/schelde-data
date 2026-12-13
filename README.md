@@ -10,7 +10,7 @@ workflow that writes this live in a separate private repository.
 
 | File | Size |
 | --- | --- |
-| [`v1/sint_anna_ferry.json`](v1/sint_anna_ferry.json) | 6,631 bytes |
+| [`v1/sint_anna_ferry.json`](v1/sint_anna_ferry.json) | 12,664 bytes |
 | [`v1/waterbus.json`](v1/waterbus.json) | 66,511 bytes |
 | [`v1/waterbus_fares.json`](v1/waterbus_fares.json) | 2,663 bytes |
 | [`v1/index.json`](v1/index.json) | manifest |
@@ -33,5 +33,5 @@ Data belongs to its operators: [De Waterbus](https://dewaterbus.be/) and
 unmodified, for use by one app. Refer to the operators for anything
 authoritative — a timetable here can be up to a day behind theirs.
 
-Last built 2026-09-07T22:08:35Z from commit
-`1b0465df727f`.
+Last built 2026-12-13T13:00:41Z from commit
+`9e1c0e345536`.

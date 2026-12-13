@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-09-07T22:08:35Z",
-  "source_commit": "1b0465df727f03aad9bd59b22bd6276263dc4584",
+  "generated_at": "2026-12-13T13:00:41Z",
+  "source_commit": "9e1c0e345536cdcb4753f2719a4e3058a22e8ace",
   "files": {
     "waterbus.json": {
       "bytes": 66511,
       "sha256": "3aff221be26e42729890986e81c7c0305f8660a9002711148edef1b6f0387836"
     },
     "sint_anna_ferry.json": {
-      "bytes": 6631,
-      "sha256": "676174180465a8c4c43fd5c39e0e24519903646312dab65f6b4c5a875e5f76ec"
+      "bytes": 12664,
+      "sha256": "eb35ec0c602a9e7ad3db4b587436f415325a39b1c5d32dc86603346f91f4d891"
     },
     "waterbus_fares.json": {
       "bytes": 2663,
