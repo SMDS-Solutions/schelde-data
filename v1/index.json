@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T13:00:41Z",
-  "source_commit": "9e1c0e345536cdcb4753f2719a4e3058a22e8ace",
+  "generated_at": "2026-12-14T06:47:07Z",
+  "source_commit": "4b566358c8d61f214c99230937666072917f092c",
   "files": {
     "waterbus.json": {
-      "bytes": 66511,
-      "sha256": "3aff221be26e42729890986e81c7c0305f8660a9002711148edef1b6f0387836"
+      "bytes": 85277,
+      "sha256": "78d7e43e4fa238ccbcd3fa1ea2acf47468d5a3b704099e9ce2625bf1b9591848"
     },
     "sint_anna_ferry.json": {
       "bytes": 12664,
