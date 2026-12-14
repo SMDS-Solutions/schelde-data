@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T06:47:07Z",
-  "source_commit": "4b566358c8d61f214c99230937666072917f092c",
+  "generated_at": "2026-12-14T09:08:51Z",
+  "source_commit": "c762bc162bf5c082c061f896757a54dac65ddaea",
   "files": {
     "waterbus.json": {
       "bytes": 85277,
@@ -12,8 +12,8 @@
       "sha256": "eb35ec0c602a9e7ad3db4b587436f415325a39b1c5d32dc86603346f91f4d891"
     },
     "waterbus_fares.json": {
-      "bytes": 2663,
-      "sha256": "3de21ddcdda4f97d3070af88e2624f9bb523ade6f01c241be953108555ad621f"
+      "bytes": 5288,
+      "sha256": "9824c13a886ab9e4951aacb6104db33730521a713577e61421994344df409e0b"
     }
   }
 }

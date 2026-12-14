@@ -1,13 +1,18 @@
 {
   "source": "https://dewaterbus.be/en/pages/rates",
-  "captured_at": "2026-09-07",
+  "captured_at": "2026-12-14",
   "currency": "EUR",
   "notes": [
-    "Scraped by tools/scrape/waterbus_fares.py from https://dewaterbus.be/en/pages/rates.",
+    "Read by hand on 2026-12-14 from the operator's own rates image, NOT scraped.",
+    "The rates page carries no fare table any more -- 0 <table> and 0 <tr> elements -- and dewaterbus.be/products.json answers 429 local_rate_limited to every request while the same IP fetches the HTML page at 200, so Shopify's product feed is switched off rather than rate-limited. The prices exist only inside source_image, whose alt text is empty.",
+    "Do not scrape the page's <meta name=\"description\">. It still holds the old pre-November table and is truncated mid-sentence at 'Zone 2: City - Steenplein - Sin', so it would silently serve stale prices for the one zone this app uses.",
+    "tools/scrape/waterbus_fares.py now watches source_image_sha256 instead of parsing prices: unchanged image means these numbers still stand, a changed image means they must be re-read here by hand.",
+    "Zones 2 and 4 (Stad/Havenoverzet) sell no single ticket -- the only crossing ticket is a EUR 2.00 return. 'single' repeats that price because one crossing costs it; the return leg simply comes along.",
+    "The reduced tariff does not apply on zones 2 and 4: reduced equals normal there.",
+    "onboard_surcharge is per TRANSACTION, not per ticket, so a group pays it once. The app quotes one ticket bought in advance, which is the price a passenger following this app's advice pays.",
     "De Waterbus is the only paid crossing in this app: the live status API reports paying=false for both tunnels and for the Sint-Anna veerdienst.",
     "'zones' carries the boundaries and the prices. The rule that a trip spanning two zones costs the sum of both zone fares lives in the app (CrossingAdvisor), not here -- it is logic, not a published price.",
-    "'from' and 'to' are the app's own stop keys, so a zone can be resolved against waterbus.json's stop order directly.",
-    "Prices are single-trip normal fares unless the key says otherwise. 'reduced' applies on presentation of valid ID; see 'reductions'."
+    "'from' and 'to' are the app's own stop keys, so a zone can be resolved against waterbus.json's stop order directly."
   ],
   "multi_zone_rule": "sum_of_zone_fares",
   "zones": {
@@ -16,60 +21,106 @@
       "from": "hemiksem",
       "to": "sint_anna",
       "single": {
-        "normal": 4.0,
-        "reduced": 3.5
+        "normal": 5.0,
+        "reduced": 4.5
       },
       "return": {
-        "normal": 6.0,
-        "reduced": 5.0
-      }
+        "normal": 7.5,
+        "reduced": 6.5
+      },
+      "day": {
+        "normal": 18.0,
+        "reduced": 16.0
+      },
+      "ten_journey": {
+        "normal": 29.0,
+        "reduced": 25.0
+      },
+      "monthly": {
+        "normal": 80.0,
+        "reduced": 60.0
+      },
+      "annual": {
+        "normal": 785.0,
+        "reduced": 565.0
+      },
+      "tariff_group": "Zuid/Noord"
     },
     "2": {
       "name": "City",
       "from": "steenplein",
       "to": "sint_anna",
       "single": {
-        "normal": 1.0
+        "normal": 2.0,
+        "reduced": 2.0
       },
       "return": {
-        "normal": 1.0
+        "normal": 2.0,
+        "reduced": 2.0
       },
       "monthly": {
-        "normal": 15.0
+        "normal": 17.0,
+        "reduced": 17.0
       },
       "annual": {
-        "normal": 125.0
-      }
+        "normal": 144.0,
+        "reduced": 144.0
+      },
+      "tariff_group": "Stad/Havenoverzet",
+      "sells_single": false
     },
     "3": {
       "name": "North",
       "from": "steenplein",
       "to": "lillo",
       "single": {
-        "normal": 4.0,
-        "reduced": 3.5
+        "normal": 5.0,
+        "reduced": 4.5
       },
       "return": {
-        "normal": 6.0,
-        "reduced": 5.0
-      }
+        "normal": 7.5,
+        "reduced": 6.5
+      },
+      "day": {
+        "normal": 18.0,
+        "reduced": 16.0
+      },
+      "ten_journey": {
+        "normal": 29.0,
+        "reduced": 25.0
+      },
+      "monthly": {
+        "normal": 80.0,
+        "reduced": 60.0
+      },
+      "annual": {
+        "normal": 785.0,
+        "reduced": 565.0
+      },
+      "tariff_group": "Zuid/Noord"
     },
     "4": {
       "name": "Port transfer",
       "from": "liefkenshoek",
       "to": "lillo",
       "single": {
-        "normal": 1.0
+        "normal": 2.0,
+        "reduced": 2.0
       },
       "return": {
-        "normal": 1.0
+        "normal": 2.0,
+        "reduced": 2.0
       },
       "monthly": {
-        "normal": 15.0
+        "normal": 17.0,
+        "reduced": 17.0
       },
       "annual": {
-        "normal": 125.0
-      }
+        "normal": 144.0,
+        "reduced": 144.0
+      },
+      "tariff_group": "Stad/Havenoverzet",
+      "sells_single": false
     }
   },
   "passes": {
@@ -111,5 +162,19 @@
       "who": "Bicycle / scooter",
       "fare": "Can come for free"
     }
-  ]
+  ],
+  "captured_by": "hand",
+  "effective_from": "2026-11-01",
+  "source_image": "https://dewaterbus.be/cdn/shop/files/DEWATERBUS_nieuwe_tarieven_202610_2.jpg",
+  "source_image_sha256": "d5b7d3a89d57636f0d4efa8361a8b1a65b3c835cf6c3ed358b2aa9b6e27f1d70",
+  "onboard_surcharge": {
+    "amount": 1.0,
+    "per": "transaction",
+    "since": "2026-11-01",
+    "avoided_by": [
+      "DeWaterbus app",
+      "dewaterbus.be",
+      "Steenplein ticket office"
+    ]
+  }
 }
